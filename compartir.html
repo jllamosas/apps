@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de Frases para Quedar como un Ser Especial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% -10%, #3d0820 0%, #1a0210 50%, #050002 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 10px;
+  font-family: 'Playfair Display', Georgia, serif;
+  overflow-x: hidden;
+}
+
+/* Stars */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(255,215,0,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 8%,  rgba(255,215,0,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 65% 55%, rgba(255,255,255,0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 20%, rgba(255,215,0,0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 70%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 80%, rgba(255,215,0,0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 30%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 85%, rgba(255,215,0,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 5%  60%, rgba(255,255,255,0.25) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* WRAPPER */
+.wrapper {
+  width: 100%;
+  max-width: 860px;
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.title {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: clamp(1.6rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  color: #FF8C22;
+  letter-spacing: 3px;
+  text-shadow:
+    0 0 10px rgba(255,140,34,0.9),
+    0 0 25px rgba(255,80,20,0.5),
+    0 0 50px rgba(200,40,10,0.3);
+}
+.subtitle {
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: clamp(0.65rem, 1.8vw, 0.9rem);
+  color: #FFB060;
+  letter-spacing: 2px;
+  margin-top: 8px;
+  font-style: italic;
+  opacity: 1;
+}
+
+/* MACHINE */
+.machine {
+  background:
+    linear-gradient(160deg, #2a0c18 0%, #1a0810 30%, #110508 60%, #080306 100%);
+  border: 3px solid #8B2C40;
+  border-radius: 18px;
+  padding: 22px 20px;
+  box-shadow:
+    0 0 0 1px #C04830,
+    0 0 40px rgba(255,80,40,0.2),
+    0 0 80px rgba(200,40,20,0.1),
+    inset 0 0 40px rgba(0,0,0,0.6),
+    0 25px 70px rgba(0,0,0,0.9);
+  position: relative;
+}
+
+/* Top decoration */
+.machine-deco {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.gold-line {
+  flex: 1;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #C04820, #FF8C22, #FFD0A0, #FF8C22, #C04820, transparent);
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(255,140,34,0.5);
+}
+.deco-symbol {
+  font-family: 'Special Elite', cursive;
+  color: #FF8C22;
+  font-size: 1rem;
+  text-shadow: 0 0 8px rgba(255,140,34,0.8);
+  white-space: nowrap;
+}
+
+/* LIGHTS BAR */
+.lights-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 4px;
+}
+#lights-top { display: none; }
+.light-bulb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,100,40,0.3);
+  background: radial-gradient(circle at 35% 30%, #2a0810, #100408);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.light-bulb.on {
+  background: radial-gradient(circle at 35% 30%, #ffe0c0, #FF8C22, #ff4400);
+  box-shadow: 0 0 6px 2px rgba(255,120,40,0.8);
+  border-color: #FF8C22;
+}
+
+/* COLUMN LABELS */
+.col-labels {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+.col-label {
+  flex: 1;
+  text-align: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(0.6rem, 1.4vw, 0.75rem);
+  color: #FF8C22;
+  letter-spacing: 3px;
+  text-shadow: 0 0 8px rgba(255,140,34,0.6);
+}
+
+/* REELS */
+.reels-row {
+  display: flex;
+  gap: 10px;
+  padding: 0 4px;
+}
+.reel-wrap {
+  flex: 1;
+  position: relative;
+}
+
+/* The window */
+.reel-win {
+  height: 240px;
+  background: linear-gradient(160deg, #080008 0%, #0e0006 100%);
+  border: 2px solid #6B1E30;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    inset 0 0 20px rgba(0,0,0,0.9),
+    0 0 8px rgba(255,80,40,0.12);
+}
+
+/* Payline markers */
+.reel-win::before,
+.reel-win::after {
+  content: '';
+  position: absolute;
+  left: -2px; right: -2px;
+  height: 2px;
+  background: rgba(255,120,40,0.35);
+  z-index: 10;
+  pointer-events: none;
+}
+.reel-win::before { top:  80px; }
+.reel-win::after  { top: 160px; }
+
+/* Top/bottom fade */
+.reel-fade-t, .reel-fade-b {
+  position: absolute;
+  left: 0; right: 0;
+  height: 68px;
+  z-index: 5;
+  pointer-events: none;
+}
+.reel-fade-t { top: 0;    background: linear-gradient(to bottom, rgba(8,0,8,0.97), transparent); }
+.reel-fade-b { bottom: 0; background: linear-gradient(to top,   rgba(8,0,8,0.97), transparent); }
+
+/* Strip */
+.reel-strip {
+  position: absolute;
+  left: 0; right: 0;
+  top: -80px;
+  z-index: 2;
+}
+.reel-item {
+  height: 80px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  text-align: center;
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: clamp(0.82rem, 1.5vw, 1rem);
+  line-height: 1.4;
+  color: rgba(200,110,60,0.45);
+  border-bottom: 1px solid rgba(140,60,30,0.15);
+  transition: filter 0.1s;
+}
+.reel-item.center {
+  color: #fff;
+  font-size: clamp(0.9rem, 1.7vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.38;
+  text-shadow: 0 0 12px rgba(255,140,60,0.7);
+  background: linear-gradient(180deg, transparent, rgba(255,120,40,0.05), transparent);
+}
+.reel-item.near {
+  color: rgba(220,140,80,0.65);
+  font-size: clamp(0.82rem, 1.5vw, 1rem);
+}
+
+/* Spinning blur */
+.reel-win.spinning .reel-item {
+  filter: blur(1.2px);
+}
+
+/* Glow pulse during spin */
+@keyframes reel-glow {
+  0%,100% { box-shadow: inset 0 0 20px rgba(0,0,0,0.9), 0 0 8px rgba(255,80,40,0.15); }
+  50%      { box-shadow: inset 0 0 20px rgba(0,0,0,0.9), 0 0 20px rgba(255,80,40,0.5); }
+}
+.reel-win.spinning { animation: reel-glow 0.4s ease-in-out infinite; }
+
+/* DIVIDER */
+.machine-divider {
+  display: none;
+}
+.rivet-row {
+  display: flex;
+  gap: 12px;
+}
+.rivet {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e8c840, #a07818, #604808);
+  box-shadow: inset 1px 1px 2px rgba(255,255,200,0.4), inset -1px -1px 2px rgba(0,0,0,0.6);
+}
+
+/* BUTTON */
+.btn-area {
+  text-align: center;
+  margin: 22px 0 34px;
+}
+.spin-btn {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.08rem, 2.95vw, 1.53rem);
+  letter-spacing: 3px;
+  color: #FFD0A0;
+  background: linear-gradient(180deg, #9B2070 0%, #6D0F50 50%, #4A0835 100%);
+  border: 3px solid #FF8C22;
+  border-radius: 50px;
+  padding: 14px 50px;
+  cursor: pointer;
+  text-shadow: 0 0 12px rgba(255,140,34,0.7);
+  box-shadow:
+    0 0 20px rgba(160,0,120,0.5),
+    0 0 40px rgba(255,140,34,0.15),
+    inset 0 2px 0 rgba(255,160,200,0.3),
+    0 7px 0 #2D0520,
+    0 8px 6px rgba(0,0,0,0.5);
+  transition: filter 0.15s, transform 0.1s, box-shadow 0.1s;
+  user-select: none;
+}
+.spin-btn:hover:not(:disabled) {
+  filter: brightness(1.15);
+  box-shadow:
+    0 0 30px rgba(180,0,140,0.8),
+    0 0 60px rgba(255,140,34,0.3),
+    inset 0 2px 0 rgba(255,160,200,0.3),
+    0 7px 0 #2D0520,
+    0 8px 6px rgba(0,0,0,0.5);
+}
+.spin-btn:active:not(:disabled) {
+  transform: translateY(5px);
+  box-shadow:
+    0 0 15px rgba(160,0,120,0.4),
+    inset 0 2px 0 rgba(255,160,200,0.3),
+    0 2px 0 #2D0520,
+    0 3px 4px rgba(0,0,0,0.4);
+}
+.spin-btn:disabled {
+  cursor: not-allowed;
+  filter: saturate(0.5) brightness(0.7);
+}
+
+/* RESULT */
+.result-area {
+  position: relative;
+  margin-top: 4px;
+}
+.result-box {
+  background: linear-gradient(135deg, #080005 0%, #100008 100%);
+  border: 2px solid #7B2830;
+  border-radius: 10px;
+  min-height: 100px;
+  padding: 24px 28px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow:
+    0 0 15px rgba(255,215,0,0.12),
+    inset 0 0 20px rgba(0,0,0,0.7);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.result-box.win {
+  animation: result-flash 0.45s ease-in-out 3;
+}
+@keyframes result-flash {
+  0%,100% { border-color: #7B2830; box-shadow: 0 0 15px rgba(255,100,60,0.12), inset 0 0 20px rgba(0,0,0,0.7); }
+  50%      { border-color: #FFD0A0; box-shadow: 0 0 40px rgba(255,180,120,0.6), inset 0 0 20px rgba(0,0,0,0.7); }
+}
+.result-label {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #100008;
+  border: 1px solid #7B2830;
+  border-radius: 20px;
+  padding: 2px 14px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.65rem;
+  color: #FF8C22;
+  letter-spacing: 3px;
+  white-space: nowrap;
+  text-shadow: 0 0 8px rgba(255,140,34,0.5);
+}
+.result-text {
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  font-style: italic;
+  font-size: clamp(1.35rem, 3.1vw, 1.76rem);
+  line-height: 1.7;
+  color: rgba(255,255,255,0.25);
+  transition: color 0.6s, text-shadow 0.6s;
+}
+.result-text.lit {
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+/* MOBILE */
+@media (max-width: 520px) {
+  .machine { padding: 16px 10px; }
+  .reels-row { gap: 5px; }
+  .col-labels { gap: 5px; }
+  .reel-win { height: 270px; }
+  .reel-win::before { top: 90px; }
+  .reel-win::after  { top: 180px; }
+  .reel-strip { top: -90px; }
+  .reel-item {
+    height: 90px;
+    font-size: 0.78rem;
+    padding: 5px 7px;
+    line-height: 1.35;
+  }
+  .reel-item.center {
+    font-size: 0.85rem;
+    line-height: 1.32;
+  }
+  .reel-item.near { font-size: 0.78rem; }
+  .reel-fade-t, .reel-fade-b { height: 78px; }
+  .result-text { font-size: 1.1rem; line-height: 1.65; }
+  .result-box { padding: 22px 14px 16px; }
+  .spin-btn { padding: 14px 28px; font-size: 1rem; letter-spacing: 2px; }
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  margin-top: 18px;
+}
+.footer p {
+  font-family: 'Special Elite', cursive;
+  font-size: 0.6rem;
+  color: rgba(180,140,60,0.35);
+  letter-spacing: 2px;
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="title">Generador de Frases<br>para Quedar como un Ser Especial</div>
+    <div class="subtitle">— Inspirada en el Diccionario del argentino exquisito —</div>
+  </div>
+
+  <!-- MACHINE -->
+  <div class="machine">
+
+    <!-- Lights top -->
+    <div class="lights-bar" id="lights-top"></div>
+
+    <!-- Column labels -->
+    <div class="col-labels">
+      <div class="col-label">✦ Sujeto ✦</div>
+      <div class="col-label">✦ Verbo ✦</div>
+      <div class="col-label">✦ Complemento ✦</div>
+    </div>
+
+    <!-- Reels -->
+    <div class="reels-row">
+      <div class="reel-wrap">
+        <div class="reel-win" id="win1">
+          <div class="reel-fade-t"></div>
+          <div class="reel-fade-b"></div>
+          <div class="reel-strip" id="strip1"></div>
+        </div>
+      </div>
+      <div class="reel-wrap">
+        <div class="reel-win" id="win2">
+          <div class="reel-fade-t"></div>
+          <div class="reel-fade-b"></div>
+          <div class="reel-strip" id="strip2"></div>
+        </div>
+      </div>
+      <div class="reel-wrap">
+        <div class="reel-win" id="win3">
+          <div class="reel-fade-t"></div>
+          <div class="reel-fade-b"></div>
+          <div class="reel-strip" id="strip3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider with rivets -->
+    <div class="machine-divider">
+      <div class="rivet-row">
+        <div class="rivet"></div><div class="rivet"></div><div class="rivet"></div>
+      </div>
+      <div class="gold-line"></div>
+      <div class="rivet-row">
+        <div class="rivet"></div><div class="rivet"></div><div class="rivet"></div>
+      </div>
+    </div>
+
+    <!-- Button -->
+    <div class="btn-area">
+      <button class="spin-btn" id="spinBtn" onclick="startSpin()">GENERA TU FRASE YA</button>
+    </div>
+
+    <!-- Result -->
+    <div class="result-area">
+      <div class="result-label">✦ TU FRASE ✦</div>
+      <div class="result-box" id="resultBox">
+        <div class="result-text" id="resultText">Presioná el botón para generar tu frase evolutiva...</div>
+      </div>
+    </div>
+
+    <!-- Lights bottom -->
+    <div class="lights-bar" id="lights-bottom"></div>
+
+    <!-- Bottom deco -->
+    <div class="machine-deco" style="margin-top:14px;margin-bottom:0">
+      <div class="gold-line"></div>
+      <div class="deco-symbol">✦ ✦ ✦</div>
+      <div class="gold-line"></div>
+    </div>
+
+  </div><!-- /machine -->
+
+  <p style="text-align:center;margin-top:18px;font-family:Arial,'Helvetica Neue',Helvetica,sans-serif;font-size:clamp(0.62rem,1.5vw,0.8rem);font-style:italic;color:#FFB060;letter-spacing:1px;opacity:0.85;">
+    Si ya escuchaste la frase en algún círculo, es pura sincronicidad.
+  </p>
+
+</div><!-- /wrapper -->
+
+<script>
+/* ===================== DATA ===================== */
+const COL1 = [
+  "El cuerpo disponible","La respiración compartida","El movimiento suave",
+  "La mirada atenta","El encuentro en silencio","La pausa interna",
+  "El contacto cuidado","La música","La entrega gradual","El calor del grupo",
+  "La atención al cuerpo","El abrazo","La cercanía","El ritmo",
+  "La escucha sensible","La presencia del otro","El gesto espontáneo",
+  "El caminar lento","La quietud","La suavidad","El contacto visual",
+  "La danza interna","El cuerpo en movimiento","La ronda",
+  "La apertura del pecho","La confianza corporal","El silencio compartido",
+  "La alegría simple","La proximidad respetuosa","El movimiento libre",
+  "La atención plena al gesto","La entrega al ritmo","El contacto con la tierra",
+  "La mirada amorosa","El cuerpo habitado","La escucha del pulso",
+  "La presencia compartida","El encuentro de manos","La sensibilidad despierta",
+  "La respiración consciente","La entrega al instante","El movimiento circular",
+  "La ternura disponible","La atención al otro","El contacto afectivo",
+  "La calma del cuerpo","La mirada sostenida","La música lenta",
+  "El gesto simple","La integración corporal","La cercanía humana",
+  "La apertura sensible","La atención al vínculo","El cuerpo relajado",
+  "La escucha interna","El movimiento compartido","La presencia en la piel",
+  "El ritmo común","La pausa entre movimientos","La entrega al cuerpo",
+  "La emoción presente","La mirada receptiva","La suavidad del gesto",
+  "El silencio interior","El contacto respetuoso","La vitalidad serena",
+  "El cuerpo atento","La presencia del grupo","La apertura al encuentro",
+  "La respiración profunda","El movimiento intuitivo","La cercanía sin prisa",
+  "La atención amorosa","El cuerpo en calma","La escucha del corazón",
+  "La presencia en el paso","El abrazo sostenido","La música envolvente",
+  "La quietud compartida","El contacto de las manos","La alegría corporal",
+  "La sensibilidad del encuentro","El cuerpo expresivo","La presencia amorosa",
+  "La apertura al sentir","El movimiento lento","La conexión con el grupo",
+  "La confianza en el cuerpo","La mirada del compañero","La respiración en calma",
+  "La entrega al encuentro","El contacto sensible","La música compartida",
+  "La atención al instante","El cuerpo despierto","La ternura del vínculo",
+  "La pausa consciente","El encuentro corporal","La integración final",
+  "La presencia compartida"
+];
+
+const COL2 = [
+  "abrió","permitió","trajo","despertó","reveló","sostuvo","habilitó",
+  "acompañó","abrió","permitió","mostró","trajo","despertó","ordenó",
+  "permitió","abrió","reveló","trajo","sostuvo","permitió","abrió",
+  "despertó","expresó","trajo","permitió","reveló","sostuvo","abrió",
+  "permitió","trajo","reveló","permitió","sostuvo","abrió","trajo",
+  "reveló","permitió","abrió","trajo","ordenó","permitió","sostuvo",
+  "abrió","reveló","permitió","trajo","abrió","permitió","reveló",
+  "sostuvo","trajo","permitió","reveló","abrió","trajo","permitió",
+  "reveló","sostuvo","abrió","permitió","trajo","sostuvo","reveló",
+  "permitió","abrió","trajo","reveló","permitió","sostuvo","abrió",
+  "trajo","permitió","reveló","sostuvo","abrió","trajo","permitió",
+  "reveló","abrió","sostuvo","trajo","permitió","reveló","sostuvo",
+  "abrió","permitió","trajo","reveló","abrió","sostuvo","permitió",
+  "trajo","reveló","abrió","sostuvo","trajo","reveló","permitió",
+  "permitió","abrió"
+];
+
+const COL3 = [
+  "una forma más simple de estar presente",
+  "sentir el momento sin necesidad de explicarlo",
+  "una confianza nueva en lo que iba apareciendo",
+  "una conexión más honesta con el otro",
+  "una cercanía que no necesitaba palabras",
+  "una escucha más fina de lo que estaba vivo",
+  "una sensación de respeto y presencia",
+  "un regreso tranquilo al propio centro",
+  "un espacio de mayor confianza",
+  "descansar en una presencia compartida",
+  "señales simples que antes pasaban desapercibidas",
+  "una sensación profunda de pertenencia",
+  "una ternura serena y disponible",
+  "algo interno que venía disperso",
+  "reconocer lo que necesitaba cuidado",
+  "una forma más humana de encuentro",
+  "una verdad pequeña y suficiente",
+  "una conciencia más clara del propio paso",
+  "un espacio íntimo de integración",
+  "aflojar exigencias innecesarias",
+  "una intimidad simple y respetuosa",
+  "una memoria de vitalidad profunda",
+  "emociones que no habían encontrado forma",
+  "una sensación de unidad sin perder la individualidad",
+  "recibir sin defenderse tanto",
+  "una sabiduría anterior al pensamiento",
+  "una calma amplia y reparadora",
+  "un estado de mayor disponibilidad",
+  "sentir seguridad en el vínculo",
+  "una expresión más auténtica del momento",
+  "matices sutiles de la experiencia",
+  "salir del control y entrar en confianza",
+  "una sensación más firme de presencia",
+  "un espacio de aceptación profunda",
+  "una percepción más clara de sí mismo",
+  "una dirección interna más simple",
+  "sentir que no hacía falta demostrar nada",
+  "una comunicación silenciosa y precisa",
+  "una forma más delicada de percibir",
+  "el vínculo entre emoción y presencia",
+  "soltar por un momento la historia personal",
+  "una sensación de continuidad y cuidado",
+  "una manera más amable de estar con uno mismo",
+  "la belleza de una presencia sin demanda",
+  "reconocer la necesidad de cuidado",
+  "una claridad que no venía de pensar más",
+  "una conexión directa y serena",
+  "entrar en un tiempo más verdadero",
+  "una profundidad inesperada",
+  "una experiencia más completa del presente",
+  "una sensación de confianza básica",
+  "recibir lo que el momento ofrecía",
+  "modos más cuidadosos de acercarse",
+  "un espacio de mayor disponibilidad afectiva",
+  "una respuesta más clara que cualquier explicación",
+  "sentir la fuerza tranquila del grupo",
+  "una memoria profunda de contacto",
+  "una sensación de pertenencia viva",
+  "un espacio fértil de escucha",
+  "comprender desde otro lugar",
+  "una verdad sencilla y directa",
+  "una forma de encuentro sin juicio",
+  "una sensibilidad más amplia",
+  "escuchar lo esencial sin ruido",
+  "una confianza gradual y profunda",
+  "una alegría sin necesidad de euforia",
+  "caminos sutiles de integración",
+  "descansar en una red de cuidado",
+  "una sensación de humanidad compartida",
+  "un espacio de mayor amplitud interna",
+  "una expresión más fiel del momento",
+  "sentir el valor de estar disponible",
+  "partes propias que necesitaban ser recibidas",
+  "una percepción más estable de la realidad",
+  "una dirección más sensible y verdadera",
+  "una forma más consciente de avanzar",
+  "sentir apoyo sin perder autonomía",
+  "una profundidad que estaba esperando espacio",
+  "una confianza difícil de nombrar",
+  "una comunicación cálida y silenciosa",
+  "una ligereza nueva al presente",
+  "mirar al otro sin apuro",
+  "emociones que pedían movimiento",
+  "una forma más amable de transformación",
+  "una relación más honesta con la experiencia",
+  "percibir detalles que la prisa ocultaba",
+  "una sensación de pertenencia tranquila",
+  "una inteligencia sencilla y profunda",
+  "una puerta de reconocimiento mutuo",
+  "una presencia más amplia y estable",
+  "vivir la cercanía con más naturalidad",
+  "una experiencia de cuidado real",
+  "una emoción común que nos atravesaba",
+  "una percepción más viva del presente",
+  "sentir la vida con más intensidad y calma",
+  "una confianza que se fue construyendo de a poco",
+  "una claridad suave sobre lo vivido",
+  "una forma de comunicación más directa",
+  "recoger lo vivido con gratitud",
+  "una sensación simple de estar vivos juntos"
+];
+
+/* ===================== AUDIO ===================== */
+let audioCtx = null;
+function getAC() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+// Cuenco tibetano: fundamental + overtones físicos reales (ratios 1 / 2.756 / 5.404)
+function bowlStrike(freq, dur, vol, delay = 0) {
+  try {
+    const ac = getAC();
+    [[1, 1], [2.756, 0.18], [5.404, 0.06]].forEach(([ratio, relVol]) => {
+      const osc  = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq * ratio;
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      const t = ac.currentTime + delay;
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(vol * relVol, t + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.start(t);
+      osc.stop(t + dur + 0.05);
+    });
+  } catch(e) {}
+}
+
+// Suave soplo de viento al presionar el botón
+function sndClick() {
+  bowlStrike(432, 2.2, 0.18);   // 432 Hz — afinación natural
+}
+
+// Campanilla liviana mientras giran los reeles
+function sndTick() {
+  const notes = [1047, 1175, 1319, 1480, 1568]; // Do-Re-Mi-Fa-Sol agudo
+  bowlStrike(notes[Math.floor(Math.random() * notes.length)], 0.4, 0.035);
+}
+
+// Resonancia profunda al detenerse cada reel
+function sndStop() {
+  bowlStrike(528, 2.8, 0.18);   // 528 Hz — frecuencia Solfeggio "Milagro"
+}
+
+// Cascada armónica Solfeggio al mostrar la frase
+function sndWin() {
+  [396, 528, 639, 741, 852].forEach((f, i) =>
+    bowlStrike(f, 3.5, 0.14, i * 0.28)
+  );
+}
+
+/* ===================== LIGHTS ===================== */
+const N_LIGHTS = 18;
+let lightTimer = null;
+let lightPhase = 0;
+
+function buildLights() {
+  ['lights-top','lights-bottom'].forEach(id => {
+    const el = document.getElementById(id);
+    el.innerHTML = '';
+    for (let i = 0; i < N_LIGHTS; i++) {
+      const b = document.createElement('div');
+      b.className = 'light-bulb';
+      el.appendChild(b);
+    }
+  });
+}
+
+function updateLights(on) {
+  const bulbs = document.querySelectorAll('.light-bulb');
+  if (!on) {
+    bulbs.forEach(b => b.classList.remove('on'));
+    return;
+  }
+  lightPhase = (lightPhase + 1) % 3;
+  bulbs.forEach((b, i) => {
+    b.classList.toggle('on', i % 3 === lightPhase);
+  });
+}
+
+function startLights() {
+  lightTimer = setInterval(() => updateLights(true), 180);
+}
+function stopLights() {
+  clearInterval(lightTimer);
+  lightTimer = null;
+  // Leave a "win" pattern on
+  const bulbs = document.querySelectorAll('.light-bulb');
+  bulbs.forEach((b,i) => b.classList.toggle('on', i % 2 === 0));
+  setTimeout(() => updateLights(false), 1200);
+}
+
+/* ===================== REELS ===================== */
+const ITEM_H = 55;
+// currentIdx for each reel (0-based)
+let reelIdx = [0, 0, 0];
+
+function buildStrip(n) {
+  const strip = document.getElementById('strip' + n);
+  strip.innerHTML = '';
+  for (let p = 0; p < 5; p++) {
+    const d = document.createElement('div');
+    d.className = 'reel-item' + (p===2?' center': p===1||p===3?' near':'');
+    strip.appendChild(d);
+  }
+}
+
+function setStrip(n, col, centerIdx) {
+  const strip = document.getElementById('strip' + n);
+  const kids  = strip.children;
+  for (let p = 0; p < 5; p++) {
+    const offset = p - 2; // -2,-1,0,1,2
+    const idx = ((centerIdx + offset) % col.length + col.length) % col.length;
+    kids[p].textContent = col[idx];
+  }
+}
+
+function initReels() {
+  [1,2,3].forEach(n => {
+    buildStrip(n);
+    setStrip(n, [COL1,COL2,COL3][n-1], reelIdx[n-1]);
+  });
+}
+
+/* Spin one reel for `duration` ms, land on `target` */
+function spinReel(n, col, target, duration) {
+  return new Promise(resolve => {
+    const win   = document.getElementById('win'   + n);
+    const strip = document.getElementById('strip' + n);
+    win.classList.add('spinning');
+
+    const start   = performance.now();
+    let   counter = reelIdx[n-1];
+
+    function tick(now) {
+      const elapsed  = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+
+      if (progress >= 1) {
+        setStrip(n, col, target);
+        reelIdx[n-1] = target;
+        win.classList.remove('spinning');
+        resolve();
+        return;
+      }
+
+      // advance item display (sequential = realistic reel motion)
+      counter = (counter + 1) % col.length;
+      setStrip(n, col, counter);
+
+      // decelerate: 20ms → 380ms
+      const delay = 20 + Math.pow(progress, 2.8) * 360;
+      setTimeout(() => requestAnimationFrame(tick), delay);
+    }
+
+    requestAnimationFrame(tick);
+  });
+}
+
+/* ===================== MAIN SPIN ===================== */
+let spinning = false;
+
+async function startSpin() {
+  if (spinning) return;
+  spinning = true;
+
+  const btn = document.getElementById('spinBtn');
+  btn.disabled = true;
+
+  sndClick();
+  startLights();
+
+  // Pick random targets
+  const t1 = Math.floor(Math.random() * COL1.length);
+  const t2 = Math.floor(Math.random() * COL2.length);
+  const t3 = Math.floor(Math.random() * COL3.length);
+
+  // Dim result
+  const rt = document.getElementById('resultText');
+  const rb = document.getElementById('resultBox');
+  rt.classList.remove('lit');
+  rt.textContent = '...';
+
+  // Tick sounds while spinning
+  let tickInt = setInterval(sndTick, 85);
+
+  // All three reels spin simultaneously but stop sequentially
+  const p1 = spinReel(1, COL1, t1, 1700);
+  const p2 = spinReel(2, COL2, t2, 2500);
+  const p3 = spinReel(3, COL3, t3, 3300);
+
+  await p1; sndStop(); clearInterval(tickInt);
+  tickInt = setInterval(sndTick, 120);
+
+  await new Promise(r => setTimeout(r, 50));
+  await p2; sndStop(); clearInterval(tickInt);
+  tickInt = setInterval(sndTick, 180);
+
+  await new Promise(r => setTimeout(r, 50));
+  await p3; sndStop(); clearInterval(tickInt);
+
+  stopLights();
+
+  // Show result
+  setTimeout(() => {
+    const phrase = `${COL1[t1]} ${COL2[t2]} ${COL3[t3]}.`;
+    rt.textContent = `"${phrase}"`;
+    rt.classList.add('lit');
+    rb.classList.add('win');
+    setTimeout(() => rb.classList.remove('win'), 1400);
+    sndWin();
+    spinning = false;
+    btn.disabled = false;
+  }, 250);
+}
+
+/* ===================== INIT ===================== */
+buildLights();
+initReels();
+
+// Pre-fill with something interesting at start
+setStrip(1, COL1, 42);
+setStrip(2, COL2, 17);
+setStrip(3, COL3, 63);
+reelIdx = [42, 17, 63];
+</script>
+</body>
+</html>
